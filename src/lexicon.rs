@@ -337,9 +337,19 @@ impl<T: Eq, Category: Eq> LexicalEntry<T, Category> {
         &self.lemma
     }
 
+    ///Get mutable reference to a lemma (possibly `None`) of a lexical entry
+    pub fn lemma_mut(&mut self) -> &mut Pronounciation<T> {
+        &mut self.lemma
+    }
+
     ///Gets all features of a lexical entry
     pub fn features(&self) -> &[Feature<Category>] {
         &self.features
+    }
+
+    ///Gets mutable reference to all features of a lexical entry
+    pub fn features_mut(&mut self) -> &mut Vec<Feature<Category>> {
+        &mut self.features
     }
 
     ///Change the type of a [`LexicalEntry`]
